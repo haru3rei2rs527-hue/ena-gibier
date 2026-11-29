@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="has-intro">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,190 +14,261 @@
   <link rel="canonical" href="">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/images/boar-mark.png">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+  <div class="intro" id="intro">
+    <div class="intro__stage" aria-hidden="true">
+      <img class="intro__mark" src="/images/boar-mark.png" alt="">
+      <p class="intro__name">ENA GIBIER</p>
+      <p class="intro__sub">恵那ジビエ</p>
+    </div>
+    <button type="button" class="intro__skip">スキップ</button>
+  </div>
+  <noscript>
+    <style>
+      .intro { display: none !important; }
+      html.has-intro .site-header,
+      html.has-intro .hero__content,
+      html.has-intro .dock,
+      html.has-intro .brand__mark { opacity: 1 !important; transform: none !important; }
+      html.has-intro { overflow: auto !important; }
+    </style>
+  </noscript>
   <a class="skip" href="#main">本文へ</a>
   <header class="site-header">
-    <div class="wrap header-inner">
-      <div class="header-bar">
-        <a class="logo" href="#top">
-          <small>ENA GIBIER</small>
-          <strong>恵那ジビエ</strong>
-        </a>
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">メニュー</button>
-      </div>
-      <nav id="site-nav" class="site-nav" aria-label="ページ内">
-        <a href="#meat">精肉</a>
-        <a href="#goods">加工品</a>
-        <a href="#reason">選ぶ理由</a>
-        <a href="#order">注文</a>
-      </nav>
-    </div>
+    <a class="brand" href="#top"><img class="brand__mark" src="/images/boar-mark.png" alt="" width="38" height="48"><span class="brand__name">ENA GIBIER<small>恵那ジビエ</small></span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span class="sr">メニュー</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="ページ内">
+      <a href="#meat"><span class="nav-en">Meat</span><span class="nav-ja">精肉</span></a>
+      <a href="#goods"><span class="nav-en">Goods</span><span class="nav-ja">加工品</span></a>
+      <a href="#car"><span class="nav-en">Car</span><span class="nav-ja">キッチンカー</span></a>
+      <a href="#order"><span class="nav-en">Order</span><span class="nav-ja">注文</span></a>
+    </nav>
   </header>
-  <p class="proposal">友人向けのホームページ提案です。価格、番地、電話は未確定のままにしています。</p>
 
   <main id="main">
-    <div class="wrap" id="top">
-      <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__media">
         <img src="/images/hero-meat.jpg" width="1280" height="720" alt="木の台に並べた猪肉と鹿肉">
-        <div class="hero-copy">
-          <p class="kicker">精肉販売</p>
-          <h1 id="hero-title">鮮度の高いジビエを、食卓へ。</h1>
-          <p class="lead">「鮮度が高く安定した品質のジビエ」。ハンティングから解体まで一貫して、岐阜県恵那市明智町からお届けします。</p>
-          <p class="photo-note">写真は提案用のイメージです。インスタグラムの投稿写真が取れ次第、差し替えます。</p>
-          <div class="actions">
-            <a class="btn" href="#meat">精肉を見る</a>
-            <a class="btn-ghost" href="https://www.instagram.com/enagibier/" target="_blank" rel="noopener noreferrer">インスタで注文を相談</a>
-          </div>
+        <div class="hero__shade"></div>
+      </div>
+      <div class="hero__content">
+        <p class="eyebrow">Ena / Akechi</p>
+        <h1 id="hero-title">ENA GIBIER<span>鮮度の高いジビエを、食卓へ。</span></h1>
+        <p class="hero__lead">「鮮度が高く安定した品質のジビエ」。ハンティングから解体まで一貫して、岐阜県恵那市明智町からお届けします。</p>
+        <p class="hero__note">提案用の画面です。価格、番地、電話は未確定です。写真は提案用のイメージです。</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#meat">精肉を見る</a>
+          <a class="btn btn--ghost" href="https://www.instagram.com/enagibier/" target="_blank" rel="noopener noreferrer">インスタで注文を相談</a>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
+
+    <section class="section statement" aria-labelledby="statement-title">
+      <div class="section__inner">
+        <p class="kicker">From the mountain</p>
+        <h2 id="statement-title">獲って、解いて、届ける。</h2>
+        <p>買って、食べて、また頼める精肉店に。猪肉も鹿肉も、カレーもバーガーも、同じ店で選べます。</p>
+      </div>
+    </section>
 
     <section class="section" id="meat" aria-labelledby="meat-title">
-      <div class="wrap">
-        <p class="kicker">MEAT</p>
+      <div class="section__inner">
+        <p class="kicker">Meat</p>
         <h2 id="meat-title">猪肉と鹿肉</h2>
-        <p class="section-lead">塊、スライス、小分け。食べ方に合わせて選べるように並べる提案です。</p>
-        <div class="cards cards-3">
-          <article class="card">
-            <img src="/images/boar-cut.jpg" width="1152" height="864" alt="まな板の上の猪肉" loading="lazy">
-            <div class="card-body">
+        <p class="section__lead">掲載は提案の並びです。店頭の在庫と量目は、インスタグラムで聞いてください。</p>
+        <div class="grid">
+          <article class="piece">
+            <a href="#order">
+              <div class="piece__media">
+                <img src="/images/boar-cut.jpg" width="1152" height="864" alt="まな板の上の猪肉" loading="lazy">
+              </div>
+              <span class="piece__en">Boar</span>
               <h3>猪肉</h3>
-              <p>脂の甘みがある猪肉です。焼肉、鍋、ステーキに使えます。</p>
-              <p class="price">価格　要確認</p>
-              <!-- 要確認: 料金 -->
-              <a href="https://www.instagram.com/enagibier/" target="_blank" rel="noopener noreferrer">在庫を聞く</a>
-            </div>
+            </a>
+            <p>脂の甘みがある猪肉です。焼肉、鍋、ステーキに使えます。</p>
+            <p class="price">価格　要確認</p>
+            <!-- 要確認: 料金 -->
           </article>
-          <article class="card">
-            <img src="/images/deer-cut.jpg" width="1152" height="864" alt="まな板の上の鹿肉" loading="lazy">
-            <div class="card-body">
+          <article class="piece">
+            <a href="#order">
+              <div class="piece__media">
+                <img src="/images/deer-cut.jpg" width="1152" height="864" alt="まな板の上の鹿肉" loading="lazy">
+              </div>
+              <span class="piece__en">Venison</span>
               <h3>鹿肉</h3>
-              <p>赤身が引き締まった鹿肉です。短時間で火を入れる料理に向きます。</p>
-              <p class="price">価格　要確認</p>
-              <!-- 要確認: 料金 -->
-              <a href="https://www.instagram.com/enagibier/" target="_blank" rel="noopener noreferrer">在庫を聞く</a>
-            </div>
+            </a>
+            <p>赤身が引き締まった鹿肉です。短時間で火を入れる料理に向きます。</p>
+            <p class="price">価格　要確認</p>
+            <!-- 要確認: 料金 -->
           </article>
-          <article class="card">
-            <img src="/images/packed-meat.jpg" width="1024" height="1024" alt="真空パックされた精肉" loading="lazy">
-            <div class="card-body">
+          <article class="piece">
+            <a href="#order">
+              <div class="piece__media">
+                <img src="/images/packed-meat.jpg" width="1024" height="1024" alt="真空パックされた精肉" loading="lazy">
+              </div>
+              <span class="piece__en">Pack</span>
               <h3>小分けパック</h3>
-              <p>家庭で使いやすい量にパックした精肉です。量目はこれから決めます。</p>
-              <p class="price">価格　要確認</p>
-              <!-- 要確認: 料金 -->
-              <a href="https://www.instagram.com/enagibier/" target="_blank" rel="noopener noreferrer">量目を聞く</a>
-            </div>
+            </a>
+            <p>家庭で使いやすい量にパックした精肉です。量目はこれから決めます。</p>
+            <p class="price">価格　要確認</p>
+            <!-- 要確認: 料金 -->
           </article>
         </div>
       </div>
     </section>
 
     <section class="section" id="goods" aria-labelledby="goods-title">
-      <div class="wrap">
-        <p class="kicker">GOODS</p>
-        <h2 id="goods-title">カレー、加工品、キッチンカー</h2>
-        <p class="section-lead">精肉のほかに、そのまま食べられるものも置きます。種類は店の確認後に差し替えます。</p>
-        <div class="cards cards-3">
-          <article class="card">
-            <img src="/images/gibier-curry.jpg" width="1152" height="864" alt="皿に盛ったジビエカレー" loading="lazy">
-            <div class="card-body">
+      <div class="section__inner">
+        <p class="kicker">Goods</p>
+        <h2 id="goods-title">カレーと加工品</h2>
+        <p class="section__lead">そのまま食べられるものも並べます。種類は店の確認後に差し替えます。</p>
+        <div class="grid">
+          <article class="piece">
+            <a href="#order">
+              <div class="piece__media">
+                <img src="/images/gibier-curry.jpg" width="1152" height="864" alt="皿に盛ったジビエカレー" loading="lazy">
+              </div>
+              <span class="piece__en">Curry</span>
               <h3>ジビエカレー</h3>
-              <p>キッチンカーでも出しているジビエカレーです。家庭用の売り方はこれから載せます。</p>
-              <p class="price">価格　要確認</p>
-              <!-- 要確認: 料金 -->
-              <a href="https://www.instagram.com/enagibier/" target="_blank" rel="noopener noreferrer">取り扱いを聞く</a>
-            </div>
+            </a>
+            <p>キッチンカーでも出しているジビエカレーです。</p>
+            <p class="price">価格　要確認</p>
+            <!-- 要確認: 料金 -->
           </article>
-          <article class="card">
-            <img src="/images/sausage-ham.jpg" width="1152" height="864" alt="皿に盛ったソーセージとハム" loading="lazy">
-            <div class="card-body">
+          <article class="piece">
+            <a href="#order">
+              <div class="piece__media">
+                <img src="/images/sausage-ham.jpg" width="1152" height="864" alt="皿に盛ったソーセージとハム" loading="lazy">
+              </div>
+              <span class="piece__en">Charcuterie</span>
               <h3>ソーセージ・ハム</h3>
-              <p>肉を加工したソーセージとハムを並べる提案です。中身の一覧は未確定です。</p>
-              <p class="price">価格　要確認</p>
-              <!-- 要確認: 料金 -->
-              <a href="https://www.instagram.com/enagibier/" target="_blank" rel="noopener noreferrer">種類を聞く</a>
-            </div>
+            </a>
+            <p>加工品として並べる提案です。中身の一覧は未確定です。</p>
+            <p class="price">価格　要確認</p>
+            <!-- 要確認: 料金 -->
           </article>
-          <article class="card">
-            <img src="/images/kitchen-car.jpg" width="1280" height="720" alt="冬の広場に停めたキッチンカーとバーガー" loading="lazy">
-            <div class="card-body">
+          <article class="piece" id="car">
+            <a href="#order">
+              <div class="piece__media">
+                <img src="/images/kitchen-car.jpg" width="1280" height="720" alt="冬の広場に停めたキッチンカーとバーガー" loading="lazy">
+              </div>
+              <span class="piece__en">Burger</span>
               <h3>ジビエバーガー</h3>
-              <p>キッチンカーで出すバーガーです。出店の日はインスタグラムで知らせる想定です。</p>
-              <p class="price">価格　要確認</p>
-              <!-- 要確認: 料金 -->
-              <a href="https://www.instagram.com/enagibier/" target="_blank" rel="noopener noreferrer">出店日を聞く</a>
-            </div>
+            </a>
+            <p>キッチンカーで出すバーガーです。出店日は要確認。</p>
+            <p class="price">価格　要確認</p>
+            <!-- 要確認: 料金 -->
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="reason" aria-labelledby="reason-title">
-      <div class="wrap">
-        <p class="kicker">WHY</p>
-        <h2 id="reason-title">恵那ジビエを選ぶ理由</h2>
-        <div class="story">
-          <img src="/images/winter-forest.jpg" width="1280" height="720" alt="雪の針葉樹林と足跡" loading="lazy">
-          <div class="story-copy">
-            <h3>明智町から、全国の食卓へ</h3>
-            <p>獲るところから解体までを自分たちでつなぎ、鮮度と品質を揃えて届けます。まずはインスタグラムで、欲しい肉をそのまま送れます。</p>
-          </div>
+    <section class="section" aria-labelledby="place-title">
+      <div class="section__inner">
+        <p class="kicker">Place</p>
+        <h2 id="place-title">山から、車へ、食卓へ。</h2>
+        <div class="mosaic">
+          <figure>
+            <img src="/images/winter-forest.jpg" width="1280" height="720" alt="雪の針葉樹林と足跡" loading="lazy">
+            <figcaption><small>Mountain</small>恵那市明智町の山</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/packed-meat.jpg" width="1024" height="1024" alt="真空パックされた精肉" loading="lazy">
+            <figcaption><small>Pack</small>届けやすいパック</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/kitchen-car.jpg" width="1280" height="720" alt="冬の広場に停めたキッチンカー" loading="lazy">
+            <figcaption><small>Kitchen car</small>その場で食べる</figcaption>
+          </figure>
         </div>
-        <ul class="points">
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="works-title">
+      <div class="section__inner">
+        <p class="kicker">Why</p>
+        <h2 id="works-title">この店で買う理由</h2>
+        <ol class="works">
           <li>
-            <h3>鮮度</h3>
-            <p>ハンティングから解体までが一貫しています。届く肉の状態を、店が自分で見ています。</p>
+            <span>01</span>
+            <h3>精肉</h3>
+            <p>猪肉と鹿肉。塊、スライス、小分けから選べるようにします。</p>
           </li>
           <li>
-            <h3>猪肉と鹿肉</h3>
-            <p>両方を扱います。料理に合わせて、精肉か、カレーなどの加工品かを選べます。</p>
+            <span>02</span>
+            <h3>加工品</h3>
+            <p>カレー、ソーセージ、ハム。手軽に食べられる形も置きます。</p>
           </li>
           <li>
-            <h3>相談して買う</h3>
-            <p>在庫は季節で動きます。インスタグラムから、今ある肉と量を聞いて注文できます。</p>
+            <span>03</span>
+            <h3>キッチンカー</h3>
+            <p>ジビエバーガーとジビエカレー。出ている日に、その場で頼めます。</p>
           </li>
-        </ul>
+        </ol>
       </div>
     </section>
 
     <section class="section" id="order" aria-labelledby="order-title">
-      <div class="wrap">
-        <p class="kicker">ORDER</p>
+      <div class="section__inner">
+        <p class="kicker">Order</p>
         <h2 id="order-title">注文はインスタグラムから</h2>
-        <p class="section-lead">ネットショップの決済は、まだ置いていません。今はアカウントへメッセージを送る流れです。</p>
-        <ol class="steps">
-          <li>恵那ジビエのインスタグラムを開く。</li>
-          <li>欲しい肉、加工品、数を送る。</li>
-          <li>受け取り方と支払い方を確認する。方法は要確認。</li>
+        <p class="section__lead">決済のページは、まだ置いていません。今ある肉と数を、メッセージで送ってください。</p>
+        <ol class="works">
+          <li>
+            <span>01</span>
+            <h3>開く</h3>
+            <p>恵那ジビエのインスタグラムを開きます。</p>
+          </li>
+          <li>
+            <span>02</span>
+            <h3>送る</h3>
+            <p>欲しい肉、加工品、数を送ります。</p>
+          </li>
+          <li>
+            <span>03</span>
+            <h3>受け取る</h3>
+            <p>受け取り方と支払い方を確認します。方法は要確認。</p>
+          </li>
         </ol>
         <!-- 要確認: 営業時間 -->
-        <p>営業時間　要確認</p>
         <div class="actions">
-          <a class="btn" href="https://www.instagram.com/enagibier/" target="_blank" rel="noopener noreferrer">@enagibier を開く</a>
-          <a class="btn-ghost" href="https://tabetoru.com/farmer/ak-jibie/" target="_blank" rel="noopener noreferrer">たべとるの紹介を見る</a>
+          <a class="btn btn--ink" href="https://www.instagram.com/enagibier/" target="_blank" rel="noopener noreferrer">@enagibier を開く</a>
+          <a class="btn btn--line" href="https://tabetoru.com/farmer/ak-jibie/" target="_blank" rel="noopener noreferrer">たべとるの紹介を見る</a>
         </div>
-        <div class="contact-list">
+        <div class="contact">
           <p>恵那ジビエ</p>
           <p>岐阜県恵那市明智町</p>
           <p>番地　要確認</p>
           <!-- 要確認: 住所 -->
           <p>電話　要確認</p>
           <!-- 要確認: 電話番号 -->
+          <p>営業時間　要確認</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <p>恵那ジビエ</p>
-      <p>岐阜県恵那市明智町</p>
-      <p><a href="https://www.instagram.com/enagibier/" target="_blank" rel="noopener noreferrer">Instagram @enagibier</a></p>
-    </div>
+    <p>恵那ジビエ</p>
+    <p>岐阜県恵那市明智町</p>
+    <p><a href="https://www.instagram.com/enagibier/" target="_blank" rel="noopener noreferrer">Instagram @enagibier</a></p>
   </footer>
+
+  <nav class="dock" aria-label="注文の近道">
+    <a href="#meat">精肉</a>
+    <a href="https://www.instagram.com/enagibier/" target="_blank" rel="noopener noreferrer">インスタ</a>
+    <a href="#order">注文</a>
+  </nav>
+
   <script src="/js/site-config.js"></script>
   <script src="/js/site.js"></script>
 </body>
