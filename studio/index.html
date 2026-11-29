@@ -15,24 +15,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="/images/boar-mark.png">
+  <link rel="preload" as="video" href="/boar-intro.mp4" type="video/mp4">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <div class="intro" id="intro">
-    <div class="intro__flash" aria-hidden="true"></div>
-    <div class="intro__stage" aria-hidden="true">
-      <img class="intro__mark" src="/images/boar-mark.png" alt="">
-    </div>
-    <button type="button" class="intro__skip">スキップ</button>
+  <div id="opening-overlay">
+    <video id="opening-video" autoplay muted playsinline preload="auto">
+      <source src="/boar-intro.mp4" type="video/mp4">
+    </video>
+    <button type="button" class="opening-skip">スキップ</button>
   </div>
   <noscript>
     <style>
-      .intro { display: none !important; }
-      html.has-intro .site-header,
-      html.has-intro .hero__content,
-      html.has-intro .dock,
-      html.has-intro .brand__mark { opacity: 1 !important; transform: none !important; }
+      #opening-overlay { display: none !important; }
       html.has-intro { overflow: auto !important; }
     </style>
   </noscript>
