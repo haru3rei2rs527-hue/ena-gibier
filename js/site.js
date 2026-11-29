@@ -44,70 +44,92 @@
 
   function initIntro() {
     var root = document.documentElement;
-    var overlay = document.getElementById("opening-overlay");
-    var video = document.getElementById("opening-video");
-    if (!overlay || !video) return;
+    var intro = document.getElementById("intro");
+    if (!intro) return;
 
-    function remember() {
-      try { sessionStorage.setItem("openingPlayed", "true"); } catch (error) {}
-    }
-
-    function clearIntro() {
-      var blocked = document.querySelectorAll(".site-header, #main, .site-footer, .dock");
-      for (var i = 0; i < blocked.length; i++) blocked[i].removeAttribute("inert");
-      root.classList.remove("has-intro");
-      if (overlay.parentNode) overlay.remove();
-    }
-
-    var played = false;
-    try { played = sessionStorage.getItem("openingPlayed") === "true"; } catch (error) {}
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (played || reduce) {
-      clearIntro();
+    if (reduce) {
+      root.classList.remove("has-intro");
+      intro.remove();
       return;
     }
 
+    var mark = intro.querySelector(".intro__mark");
     var blocked = document.querySelectorAll(".site-header, #main, .site-footer, .dock");
     var closed = false;
-    var safety = window.setTimeout(hide, 5000);
+    var leaving = false;
+    var charge = null;
+    var doneTimer = null;
+    var safety = window.setTimeout(finish, 7000);
+
     for (var b = 0; b < blocked.length; b++) blocked[b].setAttribute("inert", "");
 
     function finish() {
       if (closed) return;
       closed = true;
       window.clearTimeout(safety);
+      window.clearTimeout(hold);
+      window.clearTimeout(doneTimer);
       document.removeEventListener("keydown", onKey);
-      remember();
-      clearIntro();
+      for (var i = 0; i < blocked.length; i++) blocked[i].removeAttribute("inert");
+      root.classList.remove("has-intro", "intro-leaving", "is-impact");
+      root.style.removeProperty("--intro-move");
+      if (charge) charge.cancel();
+      if (intro.parentNode) intro.remove();
     }
 
-    function hide() {
-      if (closed || overlay.classList.contains("is-hidden")) return;
-      overlay.classList.add("is-hidden");
-      var done = false;
-      function after(event) {
-        if (done) return;
-        if (event && event.propertyName && event.propertyName !== "opacity") return;
-        done = true;
-        finish();
+    function play(skipFast) {
+      if (leaving || closed) return;
+      leaving = true;
+      window.clearTimeout(hold);
+      var moveMs = skipFast ? 420 : 1880;
+      root.style.setProperty("--intro-move", moveMs + "ms");
+      root.classList.add("intro-leaving");
+      if (mark) {
+        if (charge) charge.cancel();
+        charge = mark.animate(skipFast ? [
+          { opacity: 1, transform: "translate3d(0, 0, 0) scale(0.8)" },
+          { opacity: 0, transform: "translate3d(0, -20px, 0) scale(2.4)" }
+        ] : [
+          { opacity: 0, transform: "translate3d(0, 48px, 0) scale(0.08)", offset: 0 },
+          { opacity: 1, transform: "translate3d(0, 40px, 0) scale(0.12)", offset: 0.05 },
+          { opacity: 1, transform: "translate3d(0, 30px, 0) scale(0.18)", offset: 0.22 },
+          { opacity: 1, transform: "translate3d(0, 18px, 0) scale(0.3)", offset: 0.42 },
+          { opacity: 1, transform: "translate3d(0, 6px, 0) scale(0.58)", offset: 0.58 },
+          { opacity: 1, transform: "translate3d(0, -2px, 0) scale(1.2)", offset: 0.74 },
+          { opacity: 1, transform: "translate3d(0, -8px, 0) scale(2.15)", offset: 0.86 },
+          { opacity: 1, transform: "translate3d(0, -16px, 0) scale(2.7)", offset: 0.94 },
+          { opacity: 0, transform: "translate3d(0, -42px, 0) scale(3.7)", offset: 1 }
+        ], {
+          duration: moveMs,
+          easing: "linear",
+          fill: "forwards"
+        });
       }
-      overlay.addEventListener("transitionend", after);
-      window.setTimeout(after, 900);
+      if (!skipFast) {
+        window.setTimeout(function () {
+          if (!closed) root.classList.add("is-impact");
+        }, Math.round(moveMs * 0.84));
+      }
+      window.clearTimeout(doneTimer);
+      doneTimer = window.setTimeout(finish, moveMs + (skipFast ? 60 : 640));
+    }
+
+    var hold = window.setTimeout(function () {
+      play(false);
+    }, 140);
+
+    function requestSkip() {
+      if (charge) charge.cancel();
+      leaving = false;
+      play(true);
     }
 
     function onKey(event) {
-      if (event.key === "Escape") hide();
+      if (event.key === "Escape") requestSkip();
     }
 
-    video.addEventListener("ended", hide);
-    video.addEventListener("error", hide);
-    var source = video.querySelector("source");
-    if (source) source.addEventListener("error", hide);
-    var skip = overlay.querySelector(".opening-skip");
-    if (skip) skip.addEventListener("click", hide);
+    intro.addEventListener("click", requestSkip);
     document.addEventListener("keydown", onKey);
-
-    var playAttempt = video.play();
-    if (playAttempt && playAttempt.catch) playAttempt.catch(function () {});
   }
 })();
