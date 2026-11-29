@@ -58,6 +58,8 @@
     var blocked = document.querySelectorAll(".site-header, #main, .site-footer, .dock");
     var closed = false;
     var leaving = false;
+    var charge = null;
+    var doneTimer = null;
     var safety = window.setTimeout(finish, 7000);
 
     for (var b = 0; b < blocked.length; b++) blocked[b].setAttribute("inert", "");
@@ -66,54 +68,61 @@
       if (closed) return;
       closed = true;
       window.clearTimeout(safety);
+      window.clearTimeout(hold);
+      window.clearTimeout(doneTimer);
       document.removeEventListener("keydown", onKey);
       for (var i = 0; i < blocked.length; i++) blocked[i].removeAttribute("inert");
-      root.classList.remove("has-intro", "intro-leaving");
+      root.classList.remove("has-intro", "intro-leaving", "is-impact");
       root.style.removeProperty("--intro-move");
+      if (charge) charge.cancel();
       if (intro.parentNode) intro.remove();
     }
 
-    function leave(skipFast) {
+    function play(skipFast) {
       if (leaving || closed) return;
       leaving = true;
-      var moveMs = skipFast ? 520 : 1180;
+      window.clearTimeout(hold);
+      var moveMs = skipFast ? 420 : 1880;
+      root.style.setProperty("--intro-move", moveMs + "ms");
+      root.classList.add("intro-leaving");
       if (mark) {
-        mark.style.animation = "none";
-        mark.style.opacity = "1";
-        mark.style.transform = "none";
+        if (charge) charge.cancel();
+        charge = mark.animate(skipFast ? [
+          { opacity: 1, transform: "translate3d(0, 0, 0) scale(0.8)" },
+          { opacity: 0, transform: "translate3d(0, -20px, 0) scale(2.4)" }
+        ] : [
+          { opacity: 0, transform: "translate3d(0, 48px, 0) scale(0.08)", offset: 0 },
+          { opacity: 1, transform: "translate3d(0, 40px, 0) scale(0.12)", offset: 0.05 },
+          { opacity: 1, transform: "translate3d(0, 30px, 0) scale(0.18)", offset: 0.22 },
+          { opacity: 1, transform: "translate3d(0, 18px, 0) scale(0.3)", offset: 0.42 },
+          { opacity: 1, transform: "translate3d(0, 6px, 0) scale(0.58)", offset: 0.58 },
+          { opacity: 1, transform: "translate3d(0, -2px, 0) scale(1.2)", offset: 0.74 },
+          { opacity: 1, transform: "translate3d(0, -8px, 0) scale(2.15)", offset: 0.86 },
+          { opacity: 1, transform: "translate3d(0, -16px, 0) scale(2.7)", offset: 0.94 },
+          { opacity: 0, transform: "translate3d(0, -42px, 0) scale(3.7)", offset: 1 }
+        ], {
+          duration: moveMs,
+          easing: "linear",
+          fill: "forwards"
+        });
       }
-      var names = intro.querySelectorAll(".intro__name, .intro__sub, .intro__skip");
-      for (var n = 0; n < names.length; n++) {
-        names[n].style.animation = "none";
-        names[n].style.opacity = "1";
+      if (!skipFast) {
+        window.setTimeout(function () {
+          if (!closed) root.classList.add("is-impact");
+        }, Math.round(moveMs * 0.84));
       }
-      window.requestAnimationFrame(function () {
-        if (closed) return;
-        root.style.setProperty("--intro-move", moveMs + "ms");
-        root.classList.add("intro-leaving");
-        for (var i = 0; i < names.length; i++) {
-          names[i].style.transition = "opacity 0.28s linear";
-          names[i].style.opacity = "0";
-        }
-        if (mark) {
-          mark.animate([
-            { opacity: 1, transform: "scale(1)", offset: 0 },
-            { opacity: 1, transform: "scale(1.01)", offset: 0.42 },
-            { opacity: 0, transform: "scale(1.03)", offset: 0.66 },
-            { opacity: 0, transform: "scale(1.03)", offset: 1 }
-          ], { duration: moveMs, easing: "linear", fill: "forwards" });
-        }
-        window.setTimeout(finish, moveMs + 60);
-      });
+      window.clearTimeout(doneTimer);
+      doneTimer = window.setTimeout(finish, moveMs + (skipFast ? 60 : 640));
     }
 
     var hold = window.setTimeout(function () {
-      leave(false);
-    }, 1560);
+      play(false);
+    }, 140);
 
     function requestSkip() {
-      window.clearTimeout(hold);
-      leave(true);
+      if (charge) charge.cancel();
+      leaving = false;
+      play(true);
     }
 
     function onKey(event) {
