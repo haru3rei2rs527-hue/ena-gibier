@@ -103,8 +103,21 @@ h3 {
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--ink);
   text-decoration: none;
+  line-height: 1.1;
+}
+
+.brand__mark {
+  width: 38px;
+  height: auto;
+  flex: none;
+}
+
+.brand__name {
   font-family: "Jost", sans-serif;
   font-weight: 500;
   letter-spacing: 0.22em;
@@ -572,6 +585,143 @@ h3 {
   }
 }
 
+.intro {
+  --intro-move: 1080ms;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  cursor: pointer;
+}
+
+.intro__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.intro__mark {
+  width: min(58vw, 230px, 42vh);
+  height: auto;
+  animation: intro-mark-in 0.85s var(--ease) both;
+}
+
+.intro__name,
+.intro__sub {
+  margin: 0;
+  opacity: 0;
+  animation: intro-caption-in 0.7s var(--ease) 0.4s both;
+}
+
+.intro__name {
+  margin-top: 22px;
+  font-family: "Jost", sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+  line-height: 1.2;
+}
+
+.intro__sub {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+  animation-delay: 0.52s;
+}
+
+.intro__skip {
+  position: absolute;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  min-height: 44px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.intro__skip:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+html.has-intro,
+html.has-intro body {
+  overflow: hidden;
+}
+
+html.has-intro .site-header,
+html.has-intro .hero__content,
+html.has-intro .dock {
+  opacity: 0;
+}
+
+html.has-intro .hero__content {
+  transform: translateY(16px);
+}
+
+html.has-intro .hero__media img {
+  transform: scale(1.045);
+}
+
+html.intro-leaving .intro {
+  background-color: rgba(242, 239, 230, 0);
+  pointer-events: none;
+  transition: background-color calc(var(--intro-move) * 0.62) var(--ease);
+}
+
+html.intro-leaving .site-header,
+html.intro-leaving .dock {
+  opacity: 1;
+  transition: opacity calc(var(--intro-move) * 0.46) var(--ease) calc(var(--intro-move) * 0.3);
+}
+
+html.intro-leaving .hero__content {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity calc(var(--intro-move) * 0.26) var(--ease) calc(var(--intro-move) * 0.7),
+    transform calc(var(--intro-move) * 0.3) var(--ease) calc(var(--intro-move) * 0.7);
+}
+
+html.intro-leaving .hero__media img {
+  transform: none;
+  transition: transform calc(var(--intro-move) * 0.85) var(--ease);
+}
+
+@keyframes intro-mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -582,5 +732,23 @@ h3 {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  .intro {
+    display: none !important;
+  }
+
+  html.has-intro,
+  html.has-intro body {
+    overflow: auto !important;
+  }
+
+  html.has-intro .site-header,
+  html.has-intro .hero__content,
+  html.has-intro .dock,
+  html.has-intro .brand__mark,
+  html.has-intro .hero__media img {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
