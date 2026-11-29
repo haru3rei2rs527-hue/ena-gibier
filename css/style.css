@@ -586,53 +586,40 @@ h3 {
 }
 
 .intro {
-  --intro-move: 1080ms;
+  --intro-move: 1700ms;
   position: fixed;
   inset: 0;
   z-index: 80;
   display: grid;
   place-items: center;
+  overflow: hidden;
   background: var(--cream);
   cursor: pointer;
 }
 
+.intro__flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .intro__stage {
+  position: relative;
+  z-index: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
+  justify-content: center;
 }
 
 .intro__mark {
-  width: min(58vw, 230px, 42vh);
+  width: min(86vw, 460px);
   height: auto;
-  animation: intro-mark-in 0.85s var(--ease) both;
-}
-
-.intro__name,
-.intro__sub {
-  margin: 0;
   opacity: 0;
-  animation: intro-caption-in 0.7s var(--ease) 0.4s both;
-}
-
-.intro__name {
-  margin-top: 22px;
-  font-family: "Jost", sans-serif;
-  font-weight: 500;
-  font-size: 15px;
-  letter-spacing: 0.32em;
-  padding-left: 0.32em;
-  line-height: 1.2;
-}
-
-.intro__sub {
-  margin-top: 8px;
-  color: var(--ink-soft);
-  font-size: 12px;
-  letter-spacing: 0.22em;
-  padding-left: 0.22em;
-  animation-delay: 0.52s;
+  transform: translate3d(0, 36px, 0) scale(0.12);
+  transform-origin: center center;
+  will-change: transform, opacity;
 }
 
 .intro__skip {
@@ -677,49 +664,48 @@ html.has-intro .hero__media img {
 
 html.intro-leaving .intro {
   background-color: rgba(242, 239, 230, 0);
-  pointer-events: none;
-  transition: background-color calc(var(--intro-move) * 0.62) var(--ease);
+  transition: background-color calc(var(--intro-move) * 0.3) linear calc(var(--intro-move) * 0.68);
 }
 
 html.intro-leaving .site-header,
 html.intro-leaving .dock {
   opacity: 1;
-  transition: opacity calc(var(--intro-move) * 0.46) var(--ease) calc(var(--intro-move) * 0.3);
+  transition: opacity calc(var(--intro-move) * 0.18) var(--ease) calc(var(--intro-move) * 0.9);
 }
 
 html.intro-leaving .hero__content {
   opacity: 1;
   transform: none;
   transition:
-    opacity calc(var(--intro-move) * 0.26) var(--ease) calc(var(--intro-move) * 0.7),
-    transform calc(var(--intro-move) * 0.3) var(--ease) calc(var(--intro-move) * 0.7);
+    opacity 0.42s var(--ease) calc(var(--intro-move) + 40ms),
+    transform 0.5s var(--ease) calc(var(--intro-move) + 40ms);
 }
 
 html.intro-leaving .hero__media img {
   transform: none;
-  transition: transform calc(var(--intro-move) * 0.85) var(--ease);
+  transition: transform calc(var(--intro-move) * 0.4) var(--ease) calc(var(--intro-move) * 0.62);
 }
 
-@keyframes intro-mark-in {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+html.is-impact .intro__flash {
+  animation: intro-flash 0.24s linear;
 }
 
-@keyframes intro-caption-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+html.is-impact body {
+  animation: intro-shake 0.34s linear;
+}
+
+@keyframes intro-flash {
+  0% { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+
+@keyframes intro-shake {
+  0% { transform: translate(0, 0); }
+  18% { transform: translate(-12px, 5px); }
+  36% { transform: translate(11px, -4px); }
+  54% { transform: translate(-7px, 3px); }
+  72% { transform: translate(4px, -2px); }
+  100% { transform: translate(0, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
