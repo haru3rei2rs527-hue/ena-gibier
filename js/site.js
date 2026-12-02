@@ -9,8 +9,10 @@
   var ogImage = document.querySelector('meta[property="og:image"]');
   var robots = document.querySelector('meta[name="robots"]');
 
-  if (url && canonical) canonical.setAttribute("href", url + "/");
-  if (url && ogUrl) ogUrl.setAttribute("content", url + "/");
+  var path = location.pathname.replace(/index\.html$/, "");
+  if (!path) path = "/";
+  if (url && canonical) canonical.setAttribute("href", url + path);
+  if (url && ogUrl) ogUrl.setAttribute("content", url + path);
   if (ogImage && imagePath) {
     ogImage.setAttribute("content", url ? url + imagePath : imagePath);
   }
